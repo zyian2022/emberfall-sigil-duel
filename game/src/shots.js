@@ -39,7 +39,13 @@ function stageBattle(state) {
 
   place(state, 'warden', 0, 'mist-warden', { healthNow: 3 });
   place(state, 'warden', 1, 'ash-knight', { healthNow: 2 });
-  // East lane open: the Gale Duelist threatens the Warden's life.
+  place(state, 'warden', 2, 'storm-herald', { healthNow: 1 });
+  // Full 3v3 table, frozen mid-clash: damage and lifedrain numbers up.
+  state.fx = {
+    'warden-1': { kind: 'damage', text: '-3' },
+    'player-1': { kind: 'heal', text: '+2 ♥' },
+    'warden-2': { kind: 'damage', text: '-2' },
+  };
 
   setHand(state, 'player', ['ember-lance', 'pyre-drake', 'rootbind', 'tide-mend', 'storm-herald']);
   setHand(state, 'warden', ['cinder-imp', 'gale-gust', 'elder-oak', 'ember-lance']);
